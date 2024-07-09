@@ -15,7 +15,7 @@ Obs-monitor's data extraction process is currently being implemented.  However, 
 
 * Image Generation
 
-Image generation is a multi-stage process.  The user initiates the plot and provides an input yaml file.  This yaml file specifies which satellite instruments, conventional data observations, and minimization plots are to be generated using specified plot templates.  The templates are then expanded into detailed yaml files and submitted to [eva](https://github.com/JCSDA-internal/eva) to generate plots.
+Image generation is a multi-stage process, but is only a single step from the users' perspective.  The user initiates the plot script and provides an input yaml file.  The yaml file specifies which satellite instruments, conventional data observations, and minimization plots are to be generated using specified plot templates.  Within obs-monitor the templates are then expanded into detailed yaml files and submitted to [eva](https://github.com/JCSDA-internal/eva) to generate plots.
 
 For detailed instructions for image generation please see: [Image Generation Detailed Instructions](https://github.com/NOAA-EMC/obs-monitor/wiki/Image-Generation)
 
