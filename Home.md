@@ -4,6 +4,8 @@
 
 Obs-monitor is the successor to [GSI-Monitor](https://github.com/NOAA-EMC/GSI-Monitor).  Rather than the 4 disparate components of GSI-Monitor, obs-monitor's intent is to provide a unified monitoring platform.  It uses input yaml files to control operation and output in an effort to provide a simple user interface.
 
+To install obs-monitor please see [Install obs-monitor](https://github.com/NOAA-EMC/obs-monitor/wiki/Install).
+
 ## Overview
 **Obs-monitor** has two distinct functions:
 
