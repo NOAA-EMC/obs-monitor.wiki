@@ -1,6 +1,6 @@
 # Image Generation
 
-### Running plots
+### Creating plots
 
 Plots are created in obs-monitor using the `driver/runObsMon.sh` script.  This takes 3 arguments as input:
 * -m | --model  model or experiment name (i.e. gfs, exp1, etc)
@@ -36,4 +36,6 @@ As mentioned above the header of the input plot yaml file must include a **data*
 * **rad_data**  for radiance data
 
 It's necessary to populate whichever subdirectory(ies) matches the requested plots in the input plot yaml file.  Eventually a front end data arranging mechanism will be added to obs-monitor.  Until that's added these directories have to be populated manually.
+
+NOTE:  The data subdirectories need to contain the legacy data files as well as the supporting control (*.ctl) files.
 
