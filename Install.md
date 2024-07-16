@@ -65,3 +65,17 @@ export PYTHONPATH=$PYTHONPATH:/scratch1/NCEPDEV/da/$USER/noscrub/eva/opt/
 
 ### orion
 
+```cd /work/noaa/da/$USER
+module load git-lfs/3.1.2
+module load miniconda3/24.3.0
+
+cd /scratch1/NCEPDEV/da/$USER/noscrub/git
+git clone --recursive https://github.com/noaa-emc/obs-monitor.git
+git clone --recursive https://github.com/noaa-emc/emcpy.git
+git clone --recursive https://github.com/jcsda-internal/eva.git
+
+cd emcpy
+pip install --upgrade --no-dependencies --target /work/noaa/da/$USER/eva/opt ./
+cd ../eva
+pip install --upgrade --no-dependencies --target /work/noaa/da/$USER/eva/opt ./
+```
