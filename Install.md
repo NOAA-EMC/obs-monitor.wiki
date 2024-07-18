@@ -63,13 +63,18 @@ export PATH=/scratch1/NCEPDEV/da/$USER/noscrub/eva/opt/bin:$PATH
 export PYTHONPATH=$PYTHONPATH:/scratch1/NCEPDEV/da/$USER/noscrub/eva/opt/
 ```
 
-### orion
+### orion/hercules
 
-```cd /work/noaa/da/$USER
+Note:  This is a work in progress.  Installation does not yet full work on **orion/hercules**.
+
+```
+module use /work2/noaa/da/python/opt/modulefiles/stack
 module load git-lfs/3.1.2
-module load miniconda3/24.3.0
+module load hpc/1.2.0
+module load miniconda3/4.6.14
+module load eva/1.0.0
 
-cd /scratch1/NCEPDEV/da/$USER/noscrub/git
+cd /work/noaa/da/esafford/noscrub/git
 git clone --recursive https://github.com/noaa-emc/obs-monitor.git
 git clone --recursive https://github.com/noaa-emc/emcpy.git
 git clone --recursive https://github.com/jcsda-internal/eva.git
