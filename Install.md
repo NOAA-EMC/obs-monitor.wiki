@@ -72,7 +72,7 @@ module use /work2/noaa/da/python/opt/modulefiles/stack
 module load git-lfs/3.1.2
 module load hpc/1.2.0
 module load miniconda3/4.6.14
-module load eva/1.0.0  (hold on this until pip install?)
+module load eva/1.0.0
 
 cd /work/noaa/da/esafford/noscrub/git
 git clone --recursive https://github.com/noaa-emc/obs-monitor.git
