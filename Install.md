@@ -65,7 +65,7 @@ export PYTHONPATH=$PYTHONPATH:/scratch1/NCEPDEV/da/$USER/noscrub/eva/opt/
 
 ### orion/hercules
 
-Note:  This is a work in progress.  Installation does not yet work on **orion/hercules**.
+1. Load required modules and clone obs-monitor, eva, and emcpy repositories.  This example uses `/work/noaa/da/$USER/noscrub/git` as the installation location.
 
 ```
 module use /work2/noaa/da/python/opt/modulefiles/stack
@@ -74,15 +74,18 @@ module load hpc/1.2.0
 module load miniconda3/4.6.14
 module load eva/1.0.0
 
-cd /work/noaa/da/esafford/noscrub/git
+cd /work/noaa/da/$USER/noscrub/git
 git clone --recursive https://github.com/noaa-emc/obs-monitor.git
 git clone --recursive https://github.com/noaa-emc/emcpy.git
 git clone --recursive https://github.com/jcsda-internal/eva.git
+```
+2. Install emcpy and eva, set PATH and PYTHONPATH
 
+```
 cd ../eva
-pip install --upgrade --no-dependencies --target /work/noaa/da/$USER/noscrub/eva/opt ./
+pip install --upgrade --target /work/noaa/da/$USER/noscrub/eva/opt ./
 cd emcpy
-pip install --upgrade --no-dependencies --target /work/noaa/da/$USER/noscrub/eva/opt ./
+pip install --upgrade --target /work/noaa/da/$USER/noscrub/eva/opt ./
 
 export PYTHONPATH=/work/noaa/da/$USER/noscrub/eva/opt:$PYTHONPATH
 export PATH=/work/noaa/da/$USER/noscrub/eva/opt/bin:$PATH
