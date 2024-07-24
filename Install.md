@@ -43,9 +43,9 @@ git clone --recursive https://github.com/noaa-emc/emcpy.git
 git clone --recursive https://github.com/jcsda-internal/eva.git
 
 cd emcpy
-pip install --upgrade --no-dependencies --target /scratch1/NCEPDEV/da/$USER/noscrub/$USER/eva/opt ./
+pip install --upgrade --no-dependencies --target /scratch1/NCEPDEV/da/$USER/noscrub/eva/opt ./
 cd ../eva
-pip install --upgrade --no-dependencies --target /scratch1/NCEPDEV/da/$USER/noscrub/$USER/eva/opt ./
+pip install --upgrade --no-dependencies --target /scratch1/NCEPDEV/da/$USER/noscrub/eva/opt ./
 ```
 2. Load required modules and paths:
 
