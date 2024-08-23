@@ -51,3 +51,12 @@ It's necessary to populate whichever subdirectory(ies) matches the requested plo
 
 **NOTE**:  The data subdirectories need to contain both the legacy data files as well and the associated control (*.ctl) files.
 
+
+### Output
+
+* Plots will be in subdirectories of the working space:  `stmp/obsmon/${model}/Plot/[line_plots|map_plots]`.
+* Log files will be placed in `ptmp/OM_logs/${model}`.
+
+**NOTE**:  stmp and ptmp definitions are located in `Obs-Monitor/parm/OM_config`.
+
+Future updates will move the plots to a designated location and (optionally) remove the working directory.
