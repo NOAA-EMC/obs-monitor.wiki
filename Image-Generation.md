@@ -9,8 +9,8 @@ Plots in obs-monitor are created in a three step process.
 
 ### Plot driver script
 
-The plot process is initiated when the user runs the `obs-monitor/driver/runObsMon.sh` script.  This script takes 3 arguments as input:
-* -p | --pdate  plot date in YYYYMMDDHH.  This is the **_ending_** cycle, so a time series is this cycle and **_n_** earlier cycles.  This must be specified; there is no default.
+The plot process is initiated when the user runs the `obs-monitor/driver/runObsMon.sh` script.  This script takes 2 arguments (both required) as input:
+* -p | --pdate  plot date in YYYYMMDDHH format.  This is the **_ending_** cycle, so a time series is this cycle and **_n_** earlier cycles.  
 * -y | --yaml   plot yaml file containing the requested plots (see below) 
 
 ### Plot yaml file
@@ -23,9 +23,9 @@ The format for the input plot yaml file is a header containing:
 * **data** location of data files
 
 The plot yaml file must then include one or more of these categories:
-* **satellites**    radiance and ozone data sources
-* **minimization**  gsi minimization data
-* **observation**   conventional observational data
+* **satellites**    - radiance and ozone data sources
+* **minimization**  - gsi minimization data
+* **observation**   - conventional observational data
 
 Each of the categories has its own requirements for format/contents.  Please see the example `obs-monitor/parm/gfs/gfs_plot.yaml` for those formats.  Note that precise indentation is a requirement of yaml.  
 
@@ -40,22 +40,45 @@ The input yaml file will contain a `plot_list` dictionary which must include a p
 
 ### Data
 
-The header of the input plot yaml file must include a **data** entry.  This is the location of the data directory containing one or more of these subdirectories:
+The header of the input plot yaml file must include a **data** entry.  The data directory structure may be in one of these formats:
+
+**Obs-Mon format:**
+
+Obs-Mon format is a single directory containing one or more of these subdirectories:
 * **con_data**  for conventional data
 * **min_data**  for GSI minimization data
 * **ozn_data**  for ozone data
 * **rad_data**  for radiance data
 
-It's necessary to populate whichever subdirectory(ies) matches the requested plots in the input plot yaml file.  Note that a front end data arranging mechanism will be added to obs-monitor, but until that is available these directories have to be populated manually.
+The data subdirectories need to contain both the legacy data files and the associated control (*.ctl) files.  All files should be unzipped and un-tarred.
 
-**NOTE**:  The data subdirectories need to contain both the legacy data files as well and the associated control (*.ctl) files.
+Example yaml entry for obs-mon formatted data:
+`data: /scratch1/NCEPDEV/da/Edward.Safford/noscrub/test_data/gfs`
+
+
+**Global-Workflow:**
+
+Plotting directly from experimental created using the global-workflow repo.  Note though that conventional data is _not_ extracted by global-workflow so conventional plots should not be requested in your input yaml file.
+
+Example yaml entry for global-workflow formatted data:
+`data: /scratch1/NCEPDEV/da/Edward.Safford/noscrub/test_data/physics_taper`
+
+
+**Operational output:**
+
+Plotting is possible using the output of the gfs model on wcoss2.  Note that conventional data is _not_ extracted by the operational gfs so the plot yaml file should not specify any conventional data plots.  Only about 10 days worth of data is normally available on wcoss2; expectations for time series plots should be set accordingly.
+
+Example yaml entry for operational formatted data source:
+`data: /lfs/h1/ops/prod/com/gfs/v16.3`
+
+
 
 
 ### Output
 
-* Plots will be in subdirectories of the working space:  `stmp/obsmon/${model}/Plot/[line_plots|map_plots]`.
-* Log files will be placed in `ptmp/OM_logs/${model}`.
+* Upon completion of the obsmon plot job the obsmon cleanup job will move all generated image files to the user's `ptmp/obsmon` directory (which will be created if it does not exist).  This job also removes the workspace directory `stmp/obsmon`.
+* Log files will be placed in the user's `ptmp/OM_logs/${model}` directory.
 
 **NOTE**:  stmp and ptmp definitions are located in `Obs-Monitor/parm/OM_config`.
 
-Future updates will move the plots to a designated location and (optionally) remove the working directory.
+Future updates will allow the specified output location to be included in the plot yaml file.
