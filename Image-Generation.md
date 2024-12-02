@@ -10,7 +10,6 @@ Plots in obs-monitor are created in a three step process.
 ### Plot driver script
 
 The plot process is initiated when the user runs the `obs-monitor/driver/runObsMon.sh` script.  This script takes 3 arguments as input:
-* -m | --model  model or experiment name (i.e. gfs, exp1, etc, default is 'gfs')
 * -p | --pdate  plot date in YYYYMMDDHH.  This is the **_ending_** cycle, so a time series is this cycle and **_n_** earlier cycles.  This must be specified; there is no default.
 * -y | --yaml   plot yaml file containing the requested plots (see below) 
 
